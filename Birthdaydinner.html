@@ -1,0 +1,1034 @@
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Summoned! | Pranshi's Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#f8f4eb;
+  --gold:#b4945c;
+  --darkgold:#80643b;
+  --ink:#40372c;
+  --white:#fffdf8;
+}
+
+* {box-sizing:border-box;}
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#fffdf7,#eee4d3);
+  color:var(--ink);
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;
+}
+
+#particles {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:20;
+}
+
+.particle {
+  position:absolute;
+  top:-30px;
+  width:var(--w);
+  height:var(--h);
+  background:var(--c);
+  border-radius:1px;
+  opacity:0;
+  animation:paperFall linear forwards;
+  will-change:transform;
+}
+
+@keyframes paperFall {
+  0% { transform:translate3d(0,-5vh,0) rotate(0deg); opacity:0; }
+  8% { opacity:.95; }
+  100% { transform:translate3d(var(--drift),110vh,0) rotate(var(--spin)); opacity:.12; }
+}
+
+.screen {
+  display:none;
+  min-height:100vh;
+  padding:30px 18px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.screen.active {display:flex;}
+
+.eyebrow {
+  color:var(--darkgold);
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+
+h1 {
+  font-size:clamp(38px,8vw,65px);
+  color:var(--darkgold);
+  margin:15px 0;
+}
+
+h2 {font-size:clamp(27px,6vw,42px);}
+
+p {
+  line-height:1.8;
+  font-size:13px;
+}
+
+.gold-line {
+  width:85px;
+  height:1px;
+  background:var(--gold);
+  margin:22px auto;
+}
+
+.card {
+  width:min(100%,480px);
+  background:rgba(255,253,248,.94);
+  border:1px solid #d9c8a6;
+  padding:38px 26px;
+  box-shadow:0 15px 50px #8b765022;
+  position:relative;
+}
+
+.card:before {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #e6dac3;
+  pointer-events:none;
+}
+
+input,select {
+  width:100%;
+  padding:15px;
+  margin:10px 0;
+  border:1px solid #c9b58e;
+  background:#fffdf8;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:13px;
+  outline:none;
+}
+
+button {
+  background:var(--darkgold);
+  color:white;
+  border:none;
+  padding:15px 25px;
+  margin-top:15px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+button:hover {
+  background:#59442b;
+  transform:translateY(-2px);
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width:min(90vw,350px);
+  height:220px;
+  background:#e8dcc5;
+  position:relative;
+  margin:40px auto 20px;
+  cursor:pointer;
+  box-shadow:0 15px 35px #5e4c3022;
+  transition:.5s;
+}
+
+.envelope:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#f0e5d2;
+  clip-path:polygon(0 0,100% 0,50% 58%);
+  z-index:2;
+}
+
+.envelope:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#d8c7a9;
+  clip-path:polygon(0 100%,50% 42%,100% 100%);
+  z-index:3;
+}
+
+.seal {
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:radial-gradient(circle,#c8a66a,#80643b);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  box-shadow:0 3px 10px #59442b55;
+}
+
+.envelope.opened {
+  transform:translateY(30px) scale(.9);
+  opacity:0;
+  pointer-events:none;
+}
+
+/* INVITATION */
+
+.letter {
+  width:min(100%,520px);
+  padding:45px 30px;
+  background:var(--white);
+  border:1px solid #c9b58e;
+  box-shadow:0 15px 50px #8b765022;
+  animation:reveal .9s ease both;
+}
+
+@keyframes reveal {
+  from {opacity:0;transform:translateY(50px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.letter h1 {font-size:clamp(35px,8vw,55px);}
+
+.letter .date {
+  font-family:'Playfair Display',serif;
+  color:var(--darkgold);
+  font-size:26px;
+  margin:20px 0;
+}
+
+.detail {
+  margin:18px 0;
+  font-size:13px;
+}
+
+.detail strong {
+  color:var(--darkgold);
+  display:block;
+  letter-spacing:2px;
+  font-size:10px;
+  margin-bottom:6px;
+}
+
+.map-button {
+  display:inline-block;
+  margin:18px 0;
+  padding:14px 20px;
+  background:var(--darkgold);
+  color:white;
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:1.5px;
+  transition:.3s;
+}
+
+.map-button:hover {background:#59442b;}
+
+/* RSVP */
+
+.rsvp {
+  width:min(100%,480px);
+  margin-top:25px;
+  padding:30px;
+  background:#fffdf8;
+  border:1px solid #d9c8a6;
+  text-align:left;
+}
+
+.rsvp label {
+  display:block;
+  font-size:12px;
+  margin:12px 0 5px;
+}
+
+.rsvp .choice {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  font-size:12px;
+  margin:12px 0;
+}
+
+.rsvp .choice input {
+  width:auto;
+  margin:0;
+}
+
+#status {
+  font-size:12px;
+  margin-top:15px;
+  color:var(--darkgold);
+  line-height:1.7;
+}
+
+footer {
+  font-size:9px;
+  color:#9c896b;
+  letter-spacing:2px;
+  margin-top:30px;
+}
+
+/* CONFETTI */
+
+#burst {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:100;
+}
+
+.confetti {
+  position:absolute;
+  border-radius:2px;
+  animation:confettiExplosion var(--duration) cubic-bezier(.1,.7,.3,1) forwards;
+}
+
+@keyframes confettiExplosion {
+  0% {
+    transform:translate(-50%,-50%) scale(0) rotate(0deg);
+    opacity:1;
+  }
+  100% {
+    transform:translate(var(--x),var(--y)) rotate(var(--rotation));
+    opacity:0;
+  }
+}
+
+/* PAPER PARTY POPPERS */
+
+.paper-popper-piece {
+  position:fixed;
+  bottom:-18px;
+  z-index:101;
+  pointer-events:none;
+  width:var(--piece-width);
+  height:var(--piece-height);
+  background:var(--piece-color);
+  border-radius:1px;
+  box-shadow:0 1px 2px #59442b22;
+  animation:paperPopperLaunch var(--duration,1.8s) cubic-bezier(.1,.7,.3,1) forwards;
+}
+
+@keyframes paperPopperLaunch {
+  0% {
+    transform:translate(0,0) rotate(0deg) scale(.7);
+    opacity:1;
+  }
+  75% {opacity:1;}
+  100% {
+    transform:translate(var(--x),var(--y)) rotate(var(--rotation)) scale(1);
+    opacity:0;
+  }
+}
+
+.celebration-flash {
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#fff9e0aa,transparent 70%);
+  z-index:99;
+  pointer-events:none;
+  animation:flash 1s ease forwards;
+}
+
+@keyframes flash {
+  from {opacity:1;}
+  to {opacity:0;}
+}
+
+@media(max-width:480px) {
+  .card {padding:32px 20px;}
+  .letter {padding:35px 20px;}
+  .rsvp {padding:24px 18px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div id="burst"></div>
+
+<!-- FIRST SCREEN -->
+<section class="screen active" id="nameScreen">
+
+  <div class="card">
+
+    <div class="eyebrow">
+      A formal notice from the birthday girl
+    </div>
+
+    <h1>You're Summoned!</h1>
+
+    <div class="gold-line"></div>
+
+    <p>Before we proceed...</p>
+
+    <h2>Who dares answer this summons?</h2>
+
+    <p>
+      The birthday girl would like to know who's showing up
+      to witness her getting older.
+    </p>
+
+    <input
+      id="guestName"
+      type="text"
+      placeholder="Enter your full name"
+      maxlength="60"
+      autocomplete="name"
+    >
+
+    <button onclick="enterName()">
+      Proceed to your summons
+    </button>
+
+    <footer>
+      30 DECEMBER 2026 · AN OFFICIAL FAMILY AFFAIR
+    </footer>
+
+  </div>
+
+</section>
+
+
+<!-- ENVELOPE SCREEN -->
+<section class="screen" id="envelopeScreen">
+
+  <div class="eyebrow">A personal invitation awaits</div>
+
+  <h2 id="personalGreeting">Dear Guest,</h2>
+
+  <p>
+    Your presence has been requested.<br>
+    Open your envelope to discover why.
+  </p>
+
+  <div
+    class="envelope"
+    id="envelope"
+    onclick="openEnvelope()"
+  >
+    <div class="seal">P</div>
+  </div>
+
+  <p>Click the seal to open your invitation.</p>
+
+</section>
+
+
+<!-- INVITATION SCREEN -->
+<section class="screen" id="invitationScreen">
+
+  <div class="letter">
+
+    <div class="eyebrow">
+      An invitation you cannot ignore
+    </div>
+
+    <h1>Well, well, well...</h1>
+
+    <div class="gold-line"></div>
+
+    <h2>Looks like I'm getting older.</h2>
+
+    <p>You're invited to witness it.</p>
+
+    <p>Dear <strong id="displayName">Guest</strong>,</p>
+
+    <p>
+      Another year older, another year of questionable decisions,
+      and somehow, still putting up with this family.
+    </p>
+
+    <p>
+      Join me for an evening of good food, photographs,
+      questionable family conversations and the celebration
+      of my continued existence.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <div class="date">30 DECEMBER 2026</div>
+
+    <div class="detail">
+      <strong>TIME</strong>
+      7:30 PM
+    </div>
+
+    <div class="detail">
+      <strong>VENUE</strong>
+      Spezia Bistro
+    </div>
+
+    <div class="detail">
+      <strong>ADDRESS</strong>
+      Sector 62, Noida, Uttar Pradesh
+    </div>
+
+    <a
+      class="map-button"
+      href="https://maps.app.goo.gl/ZnRa63DUDjHgK27k8"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      📍 VIEW VENUE & GET DIRECTIONS
+    </a>
+
+    <div class="detail">
+      <strong>DRESS CODE</strong>
+      Casual enough to eat, fancy enough for pictures.
+    </div>
+
+    <div class="gold-line"></div>
+
+    <h2>Your presence is expected.</h2>
+
+    <p>
+      Excuses will be heard, judged and possibly rejected.
+    </p>
+
+    <p>
+      <em>With love, drama and a questionable increase in age.</em>
+    </p>
+
+  </div>
+
+
+  <!-- RSVP FORM -->
+  <div class="rsvp">
+
+    <div class="eyebrow">
+      The official attendance register
+    </div>
+
+    <h2>Will you be joining?</h2>
+
+    <p id="rsvpGreeting">
+      Dear Guest, please confirm your presence.
+    </p>
+
+    <form id="rsvpForm">
+
+      <label>Your name</label>
+
+      <input id="rsvpName" type="text" readonly>
+
+      <label for="rsvpEmail">Your email address</label>
+      <input
+        id="rsvpEmail"
+        type="email"
+        placeholder="Enter your email address"
+        autocomplete="email"
+        required
+      >
+
+      <label>Your response</label>
+
+      <label class="choice">
+        <input
+          type="radio"
+          name="attendance"
+          value="Attending"
+          checked
+        >
+        Absolutely. Wouldn't miss it.
+      </label>
+
+      <label class="choice">
+        <input
+          type="radio"
+          name="attendance"
+          value="Not attending"
+        >
+        Sadly, I cannot attend.
+      </label>
+
+      <label class="choice">
+        <input
+          type="radio"
+          name="attendance"
+          value="Maybe"
+        >
+        Maybe. Still negotiating.
+      </label>
+
+      <label>
+        Number of people attending (including you)
+      </label>
+
+      <select id="guestCount">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
+      <button type="submit" id="submitButton">
+        Confirm my presence
+      </button>
+
+      <div id="status"></div>
+
+    </form>
+
+  </div>
+
+  <footer>
+    END OF SUMMONS · BEGINNING OF CELEBRATIONS
+  </footer>
+
+</section>
+
+
+<script>
+
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKxmDyO0dnguuuxnq8ThGjTQR3rRMH3M70ycZJTdQzUaKX9g588Zopw5T0xY8qmws8wg/exec";
+// ==================================
+// CONTINUOUS PAPER CONFETTI
+// ==================================
+
+const paperColors = [
+  "#b4945c", "#d7b879", "#f7e7c2", "#fffaf0",
+  "#d8a5a5", "#c9a4a9", "#f0d9a6", "#ffffff",
+  "#e6c3a5", "#a88b63", "#ead8b0"
+];
+
+function createParticle() {
+  const p = document.createElement("span");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.setProperty("--w", (5 + Math.random() * 9) + "px");
+  p.style.setProperty("--h", (9 + Math.random() * 16) + "px");
+  p.style.setProperty("--c", paperColors[Math.floor(Math.random() * paperColors.length)]);
+  p.style.setProperty("--drift", (Math.random() * 260 - 130) + "px");
+  p.style.setProperty("--spin", (Math.random() * 1500 - 750) + "deg");
+  p.style.animationDuration = (5 + Math.random() * 6) + "s";
+  document.getElementById("particles").appendChild(p);
+  setTimeout(() => p.remove(), 12000);
+}
+
+// A generous shower of actual paper pieces — no flower or emoji graphics.
+setInterval(() => {
+  const isStartingPage = document.getElementById("nameScreen").classList.contains("active");
+  const amount = isStartingPage ? 7 : 13;
+  for (let i = 0; i < amount; i++) createParticle();
+}, 230);
+
+
+// ==================================
+// SCREEN NAVIGATION
+// ==================================
+
+function showScreen(id) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+
+// ==================================
+// PERSONALIZED GUEST NAME
+// ==================================
+
+let guest = "";
+
+function enterName() {
+
+  const name =
+    document.getElementById("guestName").value.trim();
+
+  if (!name) {
+    alert("A name, please. The birthday girl isn't summoning strangers.");
+    return;
+  }
+
+  guest = name;
+
+  document.getElementById("personalGreeting").textContent =
+    "Dear " + guest + ",";
+
+  document.getElementById("displayName").textContent =
+    guest;
+
+  document.getElementById("rsvpName").value =
+    guest;
+
+  document.getElementById("rsvpGreeting").textContent =
+    guest + ", your attendance is now under review.";
+
+  showScreen("envelopeScreen");
+}
+
+document.getElementById("guestName").addEventListener(
+  "keydown",
+  function(event) {
+    if (event.key === "Enter") enterName();
+  }
+);
+
+
+// ==================================
+// CONFETTI CANNONS
+// ==================================
+
+function confettiCannon(originX, originY, direction) {
+
+  const container = document.getElementById("burst");
+
+  const colors = [
+    "#b4945c",
+    "#d7b879",
+    "#f7e7c2",
+    "#fffaf0",
+    "#d8a5a5",
+    "#c9a4a9",
+    "#f0d9a6",
+    "#ffffff",
+    "#e6c3a5",
+    "#a88b63",
+    "#ead8b0"
+  ];
+
+  for (let i = 0; i < 240; i++) {
+
+    const piece = document.createElement("span");
+
+    piece.className = "confetti";
+
+    piece.style.left = originX + "vw";
+    piece.style.top = originY + "vh";
+
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.width = (5 + Math.random() * 13) + "px";
+
+    piece.style.height = (8 + Math.random() * 20) + "px";
+
+    piece.style.setProperty(
+      "--duration",
+      (1.8 + Math.random() * 2.5) + "s"
+    );
+
+    const angle =
+      (Math.random() * 130 - 65 + direction) * Math.PI / 180;
+
+    const distance = 300 + Math.random() * 900;
+
+    piece.style.setProperty(
+      "--x",
+      Math.cos(angle) * distance + "px"
+    );
+
+    piece.style.setProperty(
+      "--y",
+      Math.sin(angle) * distance + "px"
+    );
+
+    piece.style.setProperty(
+      "--rotation",
+      Math.random() * 1800 + "deg"
+    );
+
+    container.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+
+
+// ==================================
+// MASSIVE PARTY POPPERS
+// ==================================
+
+function launchPartyPoppers() {
+
+  const sides = ["3vw","18vw","82vw","97vw"];
+
+  const colors = [
+    "#b4945c",
+    "#d7b879",
+    "#f7e7c2",
+    "#fffaf0",
+    "#d8a5a5",
+    "#c9a4a9",
+    "#f0d9a6",
+    "#ffffff",
+    "#e6c3a5",
+    "#a88b63",
+    "#ead8b0"
+  ];
+
+  sides.forEach((side,index) => {
+
+    for (let i = 0; i < 42; i++) {
+
+      const piece = document.createElement("span");
+
+      piece.className = "paper-popper-piece";
+      piece.style.left = side;
+
+      piece.style.setProperty(
+        "--piece-width",
+        (5 + Math.random() * 9) + "px"
+      );
+
+      piece.style.setProperty(
+        "--piece-height",
+        (8 + Math.random() * 17) + "px"
+      );
+
+      piece.style.setProperty(
+        "--piece-color",
+        colors[Math.floor(Math.random() * colors.length)]
+      );
+
+      piece.style.setProperty(
+        "--x",
+        (index < 2 ? 250 : -250) +
+        (Math.random() * 300 - 150) + "px"
+      );
+
+      piece.style.setProperty(
+        "--y",
+        -(350 + Math.random() * 650) + "px"
+      );
+
+      piece.style.setProperty(
+        "--rotation",
+        (Math.random() * 1100 - 550) + "deg"
+      );
+
+      piece.style.setProperty(
+        "--duration",
+        (1.5 + Math.random() * 1.7) + "s"
+      );
+
+      piece.style.animationDelay = (Math.random() * .4) + "s";
+
+      document.getElementById("burst").appendChild(piece);
+
+      setTimeout(() => piece.remove(), 4000);
+    }
+  });
+}
+
+
+// ==================================
+// THE BIG CELEBRATION
+// ==================================
+
+function partyBurst() {
+
+  const flash = document.createElement("div");
+
+  flash.className = "celebration-flash";
+
+  document.body.appendChild(flash);
+
+  setTimeout(() => flash.remove(), 1100);
+
+  // First explosion
+
+  confettiCannon(0,80,-35);
+  confettiCannon(100,80,215);
+  launchPartyPoppers();
+
+  // Second explosion
+
+  setTimeout(() => {
+
+    confettiCannon(50,10,90);
+    confettiCannon(50,90,-90);
+
+    launchPartyPoppers();
+
+  },400);
+
+  // Third explosion
+
+  setTimeout(() => {
+
+    confettiCannon(10,50,0);
+    confettiCannon(90,50,180);
+
+    launchPartyPoppers();
+
+  },1000);
+
+  // Fourth explosion
+
+  setTimeout(() => {
+
+    confettiCannon(50,50,90);
+    launchPartyPoppers();
+
+  },1700);
+
+  // Final celebration
+
+  setTimeout(() => {
+
+    confettiCannon(0,20,-20);
+    confettiCannon(100,20,200);
+
+    launchPartyPoppers();
+
+  },2400);
+}
+
+
+// ==================================
+// OPEN THE ENVELOPE
+// ==================================
+
+let opened = false;
+
+function openEnvelope() {
+
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("envelope")
+    .classList.add("opened");
+
+  partyBurst();
+
+  setTimeout(() => {
+    showScreen("invitationScreen");
+  },550);
+}
+
+
+// ==================================
+// RSVP SUBMISSION
+// ==================================
+
+document.getElementById("rsvpForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const button =
+    document.getElementById("submitButton");
+
+  const status =
+    document.getElementById("status");
+
+  const email =
+    document.getElementById("rsvpEmail").value.trim();
+
+  const attendance =
+    document.querySelector(
+      'input[name="attendance"]:checked'
+    ).value;
+
+  const count =
+    document.getElementById("guestCount").value;
+
+  if (!guest) {
+    status.textContent = "Please enter your name on the first page.";
+    return;
+  }
+
+  if (!email) {
+    status.textContent = "Please enter your email address.";
+    return;
+  }
+
+  const data = {
+    name: guest,
+    email: email,
+    response: attendance,
+    guestCount: count,
+    submittedAt: new Date().toISOString()
+  };
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  status.textContent = "Sending your response...";
+
+  try {
+
+    // The Apps Script doPost function receives this JSON.
+    // no-cors is used because the browser cannot read the Apps Script response.
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
+
+    status.textContent =
+      "Thank you, " + guest +
+      "! Your response has been sent. Please check your email for confirmation.";
+
+    button.textContent = "Response submitted";
+
+  } catch(error) {
+
+    status.textContent =
+      "Something went wrong. Please try again.";
+
+    button.disabled = false;
+    button.textContent = "Confirm my presence";
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+'''
+path = "/mnt/data/pranshi_birthday_invitation_updated.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(path)
