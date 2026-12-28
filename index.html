@@ -1,11 +1,10 @@
-
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>You're Summoned! | Pranshi's Birthday</title>
-/
+
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -548,6 +547,15 @@ footer {
 
       <input id="rsvpName" type="text" readonly>
 
+      <label for="rsvpEmail">Your email address</label>
+      <input
+        id="rsvpEmail"
+        type="email"
+        placeholder="Enter your email address"
+        autocomplete="email"
+        required
+      >
+
       <label>Your response</label>
 
       <label class="choice">
@@ -609,7 +617,7 @@ footer {
 
 <script>
 
-const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKxmDyO0dnguuuxnq8ThGjTQR3rRMH3M70ycZJTdQzUaKX9g588Zopw5T0xY8qmws8wg/exec";
 
 // ==================================
 // CONTINUOUS PAPER CONFETTI
@@ -642,16 +650,6 @@ setInterval(() => {
   for (let i = 0; i < amount; i++) createParticle();
 }, 230);
 
-// Log every invitation visit, even if the visitor never submits an RSVP.
-function trackInvitationOpen() {
-  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_")) return;
-  const params = new URLSearchParams({
-    event: "OPEN",
-    page: "Birthday invitation",
-    openedAt: new Date().toISOString()
-  });
-  fetch(GOOGLE_SCRIPT_URL + "?" + params.toString(), { method: "GET", mode: "no-cors" }).catch(() => {});
-}
 
 // ==================================
 // SCREEN NAVIGATION
@@ -962,6 +960,9 @@ document.getElementById("rsvpForm")
   const status =
     document.getElementById("status");
 
+  const email =
+    document.getElementById("rsvpEmail").value.trim();
+
   const attendance =
     document.querySelector(
       'input[name="attendance"]:checked'
@@ -970,37 +971,45 @@ document.getElementById("rsvpForm")
   const count =
     document.getElementById("guestCount").value;
 
+  if (!guest) {
+    status.textContent = "Please enter your name on the first page.";
+    return;
+  }
+
+  if (!email) {
+    status.textContent = "Please enter your email address.";
+    return;
+  }
+
   const data = {
-    name:guest,
-    attendance:attendance,
-    guestCount:count,
-    submittedAt:new Date().toISOString()
+    name: guest,
+    email: email,
+    response: attendance,
+    guestCount: count,
+    submittedAt: new Date().toISOString()
   };
 
-https://script.google.com/macros/s/AKfycbwKxmDyO0dnguuuxnq8ThGjTQR3rRMH3M70ycZJTdQzUaKX9g588Zopw5T0xY8qmws8wg/exec  try {
+  button.disabled = true;
+  button.textContent = "Submitting...";
 
-    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_")) {
+  status.textContent = "Sending your response...";
 
-      status.textContent =
-        "Preview only: Google Sheets has not been connected yet.";
+  try {
 
-      console.log("RSVP data:",data);
-
-      button.disabled = false;
-      button.textContent = "Confirm my presence";
-
-      return;
-    }
-
-    const params = new URLSearchParams({ event:"RSVP", ...data });
-    await fetch(GOOGLE_SCRIPT_URL + "?" + params.toString(), {
-      method:"GET",
-      mode:"no-cors"
+    // The Apps Script doPost function receives this JSON.
+    // no-cors is used because the browser cannot read the Apps Script response.
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
     });
 
     status.textContent =
       "Thank you, " + guest +
-      "! Your response has been sent.";
+      "! Your response has been sent. Please check your email for confirmation.";
 
     button.textContent = "Response submitted";
 
@@ -1015,9 +1024,12 @@ https://script.google.com/macros/s/AKfycbwKxmDyO0dnguuuxnq8ThGjTQR3rRMH3M70ycZJT
 
 });
 
-trackInvitationOpen();
-
 </script>
 
 </body>
 </html>
+'''
+path = "/mnt/data/pranshi_birthday_invitation_updated.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(path)
