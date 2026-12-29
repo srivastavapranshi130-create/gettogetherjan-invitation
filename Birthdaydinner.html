@@ -1,4 +1,5 @@
-html = r'''<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -48,9 +49,9 @@ body {
 }
 
 @keyframes paperFall {
-  0% { transform:translate3d(0,-5vh,0) rotate(0deg); opacity:0; }
-  8% { opacity:.95; }
-  100% { transform:translate3d(var(--drift),110vh,0) rotate(var(--spin)); opacity:.12; }
+  0% {transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0;}
+  8% {opacity:.95;}
+  100% {transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:.12;}
 }
 
 .screen {
@@ -114,7 +115,7 @@ p {
   pointer-events:none;
 }
 
-input,select {
+input {
   width:100%;
   padding:15px;
   margin:10px 0;
@@ -143,11 +144,6 @@ button {
 button:hover {
   background:#59442b;
   transform:translateY(-2px);
-}
-
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
 }
 
 /* ENVELOPE */
@@ -257,48 +253,23 @@ button:disabled {
 
 .map-button:hover {background:#59442b;}
 
-/* RSVP */
+/* CLOSING MESSAGE */
 
-.rsvp {
-  width:min(100%,480px);
+.closing-message {
   margin-top:25px;
-  padding:30px;
-  background:#fffdf8;
-  border:1px solid #d9c8a6;
-  text-align:left;
+  padding:20px 10px 5px;
 }
 
-.rsvp label {
-  display:block;
-  font-size:12px;
-  margin:12px 0 5px;
-}
-
-.rsvp .choice {
-  display:flex;
-  gap:9px;
-  align-items:center;
-  font-size:12px;
-  margin:12px 0;
-}
-
-.rsvp .choice input {
-  width:auto;
-  margin:0;
-}
-
-#status {
-  font-size:12px;
-  margin-top:15px;
+.closing-message h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,5vw,30px);
   color:var(--darkgold);
-  line-height:1.7;
+  line-height:1.5;
 }
 
-footer {
-  font-size:9px;
-  color:#9c896b;
-  letter-spacing:2px;
-  margin-top:30px;
+.closing-message p {
+  font-size:12px;
+  letter-spacing:.5px;
 }
 
 /* CONFETTI */
@@ -369,10 +340,16 @@ footer {
   to {opacity:0;}
 }
 
+footer {
+  font-size:9px;
+  color:#9c896b;
+  letter-spacing:2px;
+  margin-top:30px;
+}
+
 @media(max-width:480px) {
   .card {padding:32px 20px;}
   .letter {padding:35px 20px;}
-  .rsvp {padding:24px 18px;}
 }
 </style>
 </head>
@@ -383,6 +360,7 @@ footer {
 <div id="burst"></div>
 
 <!-- FIRST SCREEN -->
+
 <section class="screen active" id="nameScreen">
 
   <div class="card">
@@ -426,6 +404,7 @@ footer {
 
 
 <!-- ENVELOPE SCREEN -->
+
 <section class="screen" id="envelopeScreen">
 
   <div class="eyebrow">A personal invitation awaits</div>
@@ -433,7 +412,7 @@ footer {
   <h2 id="personalGreeting">Dear Guest,</h2>
 
   <p>
-    Your presence has been requested.<br>
+    Your presence has been requested.<br><br>
     Open your envelope to discover why.
   </p>
 
@@ -451,6 +430,7 @@ footer {
 
 
 <!-- INVITATION SCREEN -->
+
 <section class="screen" id="invitationScreen">
 
   <div class="letter">
@@ -525,86 +505,22 @@ footer {
       <em>With love, drama and a questionable increase in age.</em>
     </p>
 
-  </div>
+    <div class="gold-line"></div>
 
+    <!-- FINAL SARCASTIC MESSAGE -->
 
-  <!-- RSVP FORM -->
-  <div class="rsvp">
+    <div class="closing-message">
 
-    <div class="eyebrow">
-      The official attendance register
+      <div class="eyebrow">
+        THE OFFICIAL CONCLUSION
+      </div>
+
+      <h2>
+        Your attendance is not optional.
+        Your excuses, however, will be entertaining.
+      </h2>
+
     </div>
-
-    <h2>Will you be joining?</h2>
-
-    <p id="rsvpGreeting">
-      Dear Guest, please confirm your presence.
-    </p>
-
-    <form id="rsvpForm">
-
-      <label>Your name</label>
-
-      <input id="rsvpName" type="text" readonly>
-
-      <label for="rsvpEmail">Your email address</label>
-      <input
-        id="rsvpEmail"
-        type="email"
-        placeholder="Enter your email address"
-        autocomplete="email"
-        required
-      >
-
-      <label>Your response</label>
-
-      <label class="choice">
-        <input
-          type="radio"
-          name="attendance"
-          value="Attending"
-          checked
-        >
-        Absolutely. Wouldn't miss it.
-      </label>
-
-      <label class="choice">
-        <input
-          type="radio"
-          name="attendance"
-          value="Not attending"
-        >
-        Sadly, I cannot attend.
-      </label>
-
-      <label class="choice">
-        <input
-          type="radio"
-          name="attendance"
-          value="Maybe"
-        >
-        Maybe. Still negotiating.
-      </label>
-
-      <label>
-        Number of people attending (including you)
-      </label>
-
-      <select id="guestCount">
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-      </select>
-
-      <button type="submit" id="submitButton">
-        Confirm my presence
-      </button>
-
-      <div id="status"></div>
-
-    </form>
 
   </div>
 
@@ -617,7 +533,6 @@ footer {
 
 <script>
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKxmDyO0dnguuuxnq8ThGjTQR3rRMH3M70ycZJTdQzUaKX9g588Zopw5T0xY8qmws8wg/exec";
 // ==================================
 // CONTINUOUS PAPER CONFETTI
 // ==================================
@@ -629,24 +544,44 @@ const paperColors = [
 ];
 
 function createParticle() {
+
   const p = document.createElement("span");
+
   p.className = "particle";
+
   p.style.left = Math.random() * 100 + "vw";
+
   p.style.setProperty("--w", (5 + Math.random() * 9) + "px");
+
   p.style.setProperty("--h", (9 + Math.random() * 16) + "px");
-  p.style.setProperty("--c", paperColors[Math.floor(Math.random() * paperColors.length)]);
+
+  p.style.setProperty(
+    "--c",
+    paperColors[Math.floor(Math.random() * paperColors.length)]
+  );
+
   p.style.setProperty("--drift", (Math.random() * 260 - 130) + "px");
+
   p.style.setProperty("--spin", (Math.random() * 1500 - 750) + "deg");
+
   p.style.animationDuration = (5 + Math.random() * 6) + "s";
+
   document.getElementById("particles").appendChild(p);
+
   setTimeout(() => p.remove(), 12000);
 }
 
-// A generous shower of actual paper pieces — no flower or emoji graphics.
 setInterval(() => {
-  const isStartingPage = document.getElementById("nameScreen").classList.contains("active");
+
+  const isStartingPage =
+    document.getElementById("nameScreen").classList.contains("active");
+
   const amount = isStartingPage ? 7 : 13;
-  for (let i = 0; i < amount; i++) createParticle();
+
+  for (let i = 0; i < amount; i++) {
+    createParticle();
+  }
+
 }, 230);
 
 
@@ -666,6 +601,7 @@ function showScreen(id) {
     top:0,
     behavior:"smooth"
   });
+
 }
 
 
@@ -693,13 +629,8 @@ function enterName() {
   document.getElementById("displayName").textContent =
     guest;
 
-  document.getElementById("rsvpName").value =
-    guest;
-
-  document.getElementById("rsvpGreeting").textContent =
-    guest + ", your attendance is now under review.";
-
   showScreen("envelopeScreen");
+
 }
 
 document.getElementById("guestName").addEventListener(
@@ -776,7 +707,9 @@ function confettiCannon(originX, originY, direction) {
     container.appendChild(piece);
 
     setTimeout(() => piece.remove(), 5000);
+
   }
+
 }
 
 
@@ -809,6 +742,7 @@ function launchPartyPoppers() {
       const piece = document.createElement("span");
 
       piece.className = "paper-popper-piece";
+
       piece.style.left = side;
 
       piece.style.setProperty(
@@ -852,8 +786,11 @@ function launchPartyPoppers() {
       document.getElementById("burst").appendChild(piece);
 
       setTimeout(() => piece.remove(), 4000);
+
     }
+
   });
+
 }
 
 
@@ -875,6 +812,7 @@ function partyBurst() {
 
   confettiCannon(0,80,-35);
   confettiCannon(100,80,215);
+
   launchPartyPoppers();
 
   // Second explosion
@@ -904,6 +842,7 @@ function partyBurst() {
   setTimeout(() => {
 
     confettiCannon(50,50,90);
+
     launchPartyPoppers();
 
   },1700);
@@ -918,6 +857,7 @@ function partyBurst() {
     launchPartyPoppers();
 
   },2400);
+
 }
 
 
@@ -941,94 +881,10 @@ function openEnvelope() {
   setTimeout(() => {
     showScreen("invitationScreen");
   },550);
+
 }
-
-
-// ==================================
-// RSVP SUBMISSION
-// ==================================
-
-document.getElementById("rsvpForm")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const button =
-    document.getElementById("submitButton");
-
-  const status =
-    document.getElementById("status");
-
-  const email =
-    document.getElementById("rsvpEmail").value.trim();
-
-  const attendance =
-    document.querySelector(
-      'input[name="attendance"]:checked'
-    ).value;
-
-  const count =
-    document.getElementById("guestCount").value;
-
-  if (!guest) {
-    status.textContent = "Please enter your name on the first page.";
-    return;
-  }
-
-  if (!email) {
-    status.textContent = "Please enter your email address.";
-    return;
-  }
-
-  const data = {
-    name: guest,
-    email: email,
-    response: attendance,
-    guestCount: count,
-    submittedAt: new Date().toISOString()
-  };
-
-  button.disabled = true;
-  button.textContent = "Submitting...";
-
-  status.textContent = "Sending your response...";
-
-  try {
-
-    // The Apps Script doPost function receives this JSON.
-    // no-cors is used because the browser cannot read the Apps Script response.
-    await fetch(GOOGLE_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(data)
-    });
-
-    status.textContent =
-      "Thank you, " + guest +
-      "! Your response has been sent. Please check your email for confirmation.";
-
-    button.textContent = "Response submitted";
-
-  } catch(error) {
-
-    status.textContent =
-      "Something went wrong. Please try again.";
-
-    button.disabled = false;
-    button.textContent = "Confirm my presence";
-  }
-
-});
 
 </script>
 
 </body>
 </html>
-'''
-path = "/mnt/data/pranshi_birthday_invitation_updated.html"
-with open(path, "w", encoding="utf-8") as f:
-    f.write(html)
-print(path)
