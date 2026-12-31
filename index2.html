@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome 2027: a family evening</title>
+<meta name="claude:search" content="An animated New Year invitation in a dark Indian style. Tap to open it and see swaying lanterns, marigold garlands, flickering diyas and the evening's plan.">
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#1a0b2e;--wine:#4a0e24;--gold:#e8b54a;--flame:#ff8a1f;--cream:#fbe9c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--night)}
+*{box-sizing:inherit;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 30%,var(--wine),var(--night) 75%);color:var(--cream);font:1.05rem/1.6 Eczar,Georgia,serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:"Yatra One",Eczar,serif;font-weight:400;color:var(--gold)}
+h1{font-size:clamp(2.6rem,12vw,4rem);line-height:1.15;text-shadow:0 0 24px #ff8a1f88}
+h2{font-size:1.4rem}
+.toran{height:34px;background:radial-gradient(circle at 50% 30%,#ffc02e 0 9px,#e8660f 10px 13px,transparent 14px) 0 0/30px 34px repeat-x}
+.lanterns{display:flex;justify-content:space-around;height:170px;max-width:520px;margin:-12px auto 0}
+.l{transform-origin:top center;animation:sway 4s ease-in-out infinite alternate;display:flex;flex-direction:column;align-items:center}
+.l i{width:2px;height:var(--h);background:var(--gold)}
+.l b,.l s{width:26px;height:8px;background:var(--gold);border-radius:3px}
+.l span{width:46px;height:56px;border-radius:45%;background:repeating-linear-gradient(90deg,transparent 0 10px,#7a1f0d88 10px 12px),radial-gradient(#fff3b0,var(--flame) 50%,#b5280f);box-shadow:0 0 34px 10px #ff8a1f77;animation:glow 1.6s ease-in-out infinite alternate}
+.l em{width:3px;height:22px;background:#d63a4a}
+@keyframes sway{from{rotate:-6deg}to{rotate:6deg}}
+@keyframes glow{to{box-shadow:0 0 52px 18px #ff8a1f55}}
+main{max-width:460px;margin:8px auto 0;width:calc(100% - 28px);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;border-radius:50% 50% 14px 14px/170px 170px 14px 14px;background:#14071fcc;padding:76px 20px 32px}
+main>*+*{margin-top:20px}
+.hi{font-style:italic;color:var(--gold)}
+.when{border-block:1px solid #e8b54a77;padding:12px 0;font-size:1.25rem}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan div+div{border-left:1px solid #e8b54a77;padding-left:8px}
+.open #gate{opacity:0;visibility:hidden}
+#gate{position:fixed;inset:0;z-index:5;background:radial-gradient(var(--wine),var(--night) 70%);display:grid;place-content:center;gap:22px;justify-items:center;transition:opacity 1s,visibility 1s}
+button{font:600 1.15rem Eczar,serif;background:var(--gold);color:var(--night);border:0;border-radius:40px;padding:12px 30px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.diyas{display:flex;justify-content:center;gap:34px;padding:44px 0 26px}
+.diyas i{position:relative;width:40px;height:18px;border-radius:0 0 40px 40px;background:#b5561f}
+.diyas i::before{content:"";position:absolute;left:14px;bottom:17px;width:12px;height:22px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(#fff6c2,var(--flame));box-shadow:0 0 22px 7px #ff8a1f88;animation:flick .5s infinite alternate}
+@keyframes flick{to{transform:scale(.85,1.15) rotate(5deg)}}
+.spark{position:fixed;bottom:-8px;width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--flame);pointer-events:none;animation:rise linear infinite}
+@keyframes rise{to{transform:translate(30px,-105vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.spark{display:none}}
+</style>
+</head>
+<body>
+<div id="gate"><h2>You have an invitation</h2><button id="b">Open invitation</button></div>
+<div class="toran"></div>
+<div class="lanterns" aria-hidden="true"></div>
+<main>
+<p>A family gathering</p>
+<h1>Welcome 2027</h1>
+<p class="hi">Ek shaam, apno ke naam</p>
+<h2>You are warmly invited</h2>
+<p>As the old year takes its leave, come home to us. Let’s light the lamps, pour the chai and begin the new year the best way we know, together.</p>
+<p>An evening of good food, long conversations, old stories, loud laughter and new memories.</p>
+<p class="when">Friday, 1st January 2027<br>5 PM onwards</p>
+<div class="plan">
+<div><h2>5:00 PM<br>High Tea</h2><p>Garam chai, snacks and gupshup</p></div>
+<div><h2>8:00 PM<br>Dinner</h2><p>Good food, full hearts and stories that run late</p></div>
+</div>
+<h2>Venue</h2>
+<p style="margin-top:4px">Flat R-912, VVIP Addresses<br>Raj Nagar Extension</p>
+<p class="hi">Come as you are, stay as long as you like.</p>
+<p>With love,<br>Our family</p>
+</main>
+<div class="diyas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<script>
+const box=document.querySelector('.lanterns');
+[50,20,70,28,55].forEach((h,n)=>box.insertAdjacentHTML('beforeend',`<div class="l" style="--h:${h}px;animation-delay:-${n*.9}s"><i></i><b></b><span></span><s></s><em></em></div>`));
+for(let n=0;n<24;n++){const s=document.createElement('div');s.className='spark';s.style.cssText=`left:${Math.random()*100}vw;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*14}s`;document.body.append(s)}
+document.getElementById('b').onclick=()=>{document.body.classList.add('open');scrollTo(0,0)};
+</script>
+</body>
+</html>
